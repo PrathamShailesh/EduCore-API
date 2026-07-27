@@ -1,0 +1,20 @@
+services:
+  api:
+    build: .
+    command: sh -c "export PYTHONPATH=/app && alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    ports: ["8000:8000"]
+    env_file: .env
+    depends_on: [db, redis]
+  worker:
+    build: .
+    command: rq worker evaluations --url redis://redis:6379/0
+    env_file: .env
+    depends_on: [db, redis]
+  db:
+    image: postgres:16-alpine
+    environment: {POSTGRES_DB: educore, POSTGRES_USER: educore, POSTGRES_PASSWORD: educore}
+    volumes: [postgres_data:/var/lib/postgresql/data]
+  redis:
+    image: redis:7-alpine
+volumes:
+  postgres_data:

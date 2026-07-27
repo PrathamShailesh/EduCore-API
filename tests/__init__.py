@@ -1,0 +1,1 @@
+"""EduCore API test suite."""

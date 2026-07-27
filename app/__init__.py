@@ -1,0 +1,1 @@
+"""EduCore API application package."""
